@@ -45,23 +45,30 @@ python scripts/detect_changes.py \
     --team-1-name "ACAD" \
     --team-1-color RED \
     --team-1-zone zone_a \
-    --team-2-name "Voiron" \
+    --team-2-name "Saleve" \
     --team-2-color BLUE \
     --team-2-zone zone_b \
     --model yolo11m-pose.pt \
-    --tracker botsort.yaml \
+    --tracker bytetrack.yaml \
     --device 0 \
     --imgsz 1280 \
     --quantize fp16 \
-    --every 1 \
-    --conf 0.20 \
-    --iou 0.60 \
-    --min-keypoint-conf 0.20 \
-    --confirm-frames 2 \
-    --transition-timeout 8.0 \
+    --every 2 \
+    --confirm-frames 1 \
+    --conf 0.25 \
+    --min-keypoint-conf 0.25 \
+    --transition-timeout 5.0 \
     --track-cooldown 0.5 \
     --debug-video
 ```
+
+Allowed team colors for `--team-1-color` and `--team-2-color`:
+
+``` text
+RED, BLUE, GREEN, YELLOW
+```
+
+Use: botsort.yaml if results are not good enough with bytetrack.yaml
 
 Outputs:
 

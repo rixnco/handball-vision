@@ -122,26 +122,34 @@ python scripts/detect_changes.py \
   --video data/clips/test_30s.mp4 \
   --zones data/config/zones.json \
   --output-dir data/outputs \
-  --team-1-name "PSG" \
+  --team-1-name "ACAD" \
   --team-1-color RED \
   --team-1-zone zone_a \
-  --team-2-name "Nantes" \
+  --team-2-name "Saleve" \
   --team-2-color BLUE \
   --team-2-zone zone_b \
   --model yolo11m-pose.pt \
   --tracker bytetrack.yaml \
   --device 0 \
   --imgsz 1280 \
+  --quantize fp16 \
   --every 2 \
-  --min-keypoint-conf 0.35 \
-  --confirm-frames 5 \
-  --transition-timeout 4.0 \
-  --track-cooldown 2.0
+  --confirm-frames 1 \
+  --conf 0.25 \
+  --min-keypoint-conf 0.25 \
+  --transition-timeout 5.0 \
+  --track-cooldown 0.5
 ```
 
-At 50 fps with `--every 2`, `--confirm-frames 5` corresponds to approximately 0.20 seconds of confirmation.
+At 50 fps with `--every 2`, `--confirm-frames 1` corresponds to approximately 0.04 seconds of confirmation.
 
 `--team-1-zone` and `--team-2-zone` define which team currently occupies `zone_a` and `zone_b`. After halftime, invert the mapping without redrawing the polygons.
+
+Allowed team colors for `--team-1-color` and `--team-2-color`:
+
+```text
+RED, BLUE, GREEN, YELLOW
+```
 
 ## Ground point selection
 

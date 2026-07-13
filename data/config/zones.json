@@ -6,7 +6,7 @@
   "sides": [
     {
       "name": "zone_a",
-      "crop_padding": 160,
+      "crop_padding": 120,
       "zones": {
         "waiting": [
           [
@@ -48,7 +48,7 @@
     },
     {
       "name": "zone_b",
-      "crop_padding": 160,
+      "crop_padding": 120,
       "zones": {
         "waiting": [
           [

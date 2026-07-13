@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+TEAM_COLOR_CHOICES = ("RED", "BLUE", "GREEN", "YELLOW")
+
 
 @dataclass(frozen=True, slots=True)
 class TeamAssignment:
@@ -31,6 +33,12 @@ def build_team_assignments(
     for field_name, value in normalized.items():
         if not value:
             raise ValueError(f"{field_name} must not be empty.")
+
+    for field_name in ("team_1_color", "team_2_color"):
+        color = normalized[field_name]
+        if color not in TEAM_COLOR_CHOICES:
+            allowed = ", ".join(TEAM_COLOR_CHOICES)
+            raise ValueError(f"{field_name} must be one of: {allowed}.")
 
     return {
         team_1_side: TeamAssignment(

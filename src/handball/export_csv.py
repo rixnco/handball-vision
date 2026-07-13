@@ -8,6 +8,23 @@ from .change_detector import ChangeEvent
 from .timecode import seconds_to_timecode
 
 DEFAULT_MARKER_COLOR = "GREEN"
+RESOLVE_COLOR_MAP = {
+    "RED": "ResolveColorRed",
+    "BLUE": "ResolveColorBlue",
+    "GREEN": "ResolveColorGreen",
+    "YELLOW": "ResolveColorYellow",
+    "PINK": "ResolveColorPink",
+    "PURPLE": "ResolveColorPurple",
+    "FUCHSIA": "ResolveColorFuchsia",
+    "ROSE": "ResolveColorRose",
+    "LAVENDER": "ResolveColorLavender",
+    "SKY": "ResolveColorSky",
+    "MINT": "ResolveColorMint",
+    "LEMON": "ResolveColorLemon",
+    "SAND": "ResolveColorSand",
+    "COCOA": "ResolveColorCocoa",
+    "CREAM": "ResolveColorCream",
+}
 
 EventKind = Literal["entry", "exit"]
 
@@ -33,15 +50,14 @@ def _event_comment(event: ChangeEvent) -> str:
 
 def _normalize_resolve_color(color: str) -> str:
     """
-    Convert an uppercase project color to the spelling commonly used
-    by DaVinci Resolve marker EDL files.
+    Convert project marker colors to DaVinci Resolve EDL color identifiers.
 
     Examples:
-        RED -> Red
-        BLUE -> Blue
-        LIGHT BLUE -> Light Blue
+        RED -> ResolveColorRed
+        BLUE -> ResolveColorBlue
     """
-    return color.strip().replace("_", " ").title()
+    normalized = color.strip().replace(" ", "_").upper()
+    return RESOLVE_COLOR_MAP.get(normalized, "ResolveColorGreen")
 
 
 def _increment_timecode_one_frame(timecode: str, fps: float) -> str:

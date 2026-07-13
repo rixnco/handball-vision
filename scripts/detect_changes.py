@@ -6,11 +6,18 @@ import sys
 from datetime import timedelta
 from pathlib import Path
 
-from handball.assignments import build_team_assignments
+from handball.assignments import TEAM_COLOR_CHOICES, build_team_assignments
 from handball.change_detector import ChangeEvent
 from handball.detection_runner import DetectionRunConfig, run_detection
 from handball.timecode import parse_time_to_seconds, seconds_to_timecode
 from handball.zones import ZoneSet
+
+
+def _parse_team_color(value: str) -> str:
+    normalized = value.strip().upper()
+    if not normalized:
+        raise argparse.ArgumentTypeError("color must not be empty")
+    return normalized
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -21,10 +28,22 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--zones", type=Path, default=Path("data/config/zones.json"))
     parser.add_argument("--output-dir", type=Path, default=Path("data/outputs"))
     parser.add_argument("--team-1-name", default="Team 1")
-    parser.add_argument("--team-1-color", default="RED")
+    parser.add_argument(
+        "--team-1-color",
+        type=_parse_team_color,
+        choices=TEAM_COLOR_CHOICES,
+        default="RED",
+        help=f"Team 1 color ({', '.join(TEAM_COLOR_CHOICES)}).",
+    )
     parser.add_argument("--team-1-zone", choices=("zone_a", "zone_b"), default="zone_a")
     parser.add_argument("--team-2-name", default="Team 2")
-    parser.add_argument("--team-2-color", default="BLUE")
+    parser.add_argument(
+        "--team-2-color",
+        type=_parse_team_color,
+        choices=TEAM_COLOR_CHOICES,
+        default="BLUE",
+        help=f"Team 2 color ({', '.join(TEAM_COLOR_CHOICES)}).",
+    )
     parser.add_argument("--team-2-zone", choices=("zone_a", "zone_b"), default="zone_b")
     parser.add_argument("--offset", default="0")
     parser.add_argument("--model", default="yolo11m-pose.pt")
