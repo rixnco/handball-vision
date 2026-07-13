@@ -1,0 +1,51 @@
+{
+    "name": "Vision RTX 4090 - CUDA 13.2",
+    "build": {
+        "dockerfile": "Dockerfile",
+        "context": ".."
+    },
+    "runArgs": [
+        "--gpus=all",
+        "--shm-size=8g"
+    ],
+    "containerEnv": {
+        "NVIDIA_VISIBLE_DEVICES": "all",
+        "NVIDIA_DRIVER_CAPABILITIES": "compute,utility,video",
+        "PYTHONUNBUFFERED": "1",
+        "VIRTUAL_ENV": "/opt/venv",
+        "QT_QPA_FONTDIR": "/usr/share/fonts/truetype/dejavu"
+    },
+    "remoteUser": "ubuntu",
+    "mounts": [
+        "source=/home/rix/data,target=/data,type=bind",
+        "source=vision-pip-cache,target=/home/ubuntu/.cache/pip,type=volume",
+        "source=vision-torch-cache,target=/home/ubuntu/.cache/torch,type=volume",
+        "source=vision-ultralytics-cache,target=/home/ubuntu/.config/Ultralytics,type=volume"
+    ],
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                "ms-python.debugpy",
+                "ms-toolsai.jupyter",
+                "charliermarsh.ruff",
+                "eamodio.gitlens"
+            ],
+            "settings": {
+                "python.defaultInterpreterPath": "/opt/venv/bin/python",
+                "python.terminal.activateEnvironment": true,
+                "python.analysis.typeCheckingMode": "basic",
+                "editor.formatOnSave": true,
+                "[python]": {
+                    "editor.defaultFormatter": "charliermarsh.ruff"
+                },
+                "editor.codeActionsOnSave": {
+                    "source.fixAll.ruff": "explicit",
+                    "source.organizeImports.ruff": "explicit"
+                }
+            }
+        }
+    },
+    "postCreateCommand": "/opt/venv/bin/python .devcontainer/check_environment.py"
+}
